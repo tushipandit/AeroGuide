@@ -1,0 +1,6 @@
+E:\AeroGuide\publish\AeroGuide.Api.exe
+E:\AeroGuide\publish\appsettings.json
+E:\AeroGuide\publish\AeroGuide.Api.dll
+E:\AeroGuide\publish\AeroGuide.Api.deps.json
+E:\AeroGuide\publish\AeroGuide.Api.runtimeconfig.json
+E:\AeroGuide\publish\AeroGuide.Api.pdb

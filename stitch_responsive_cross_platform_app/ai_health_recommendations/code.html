@@ -1,0 +1,634 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_standard" name="shell-type"/><title>AeroGuide - Atmospheric Intelligence</title><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@600;700;800&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={"darkMode":"class","theme":{"extend":{"colors":{"secondary-container":"#5bb8fe","on-tertiary-container":"#e0eeff","on-tertiary-fixed-variant":"#294a65","outline":"#6f787d","primary-fixed":"#b9eaff","on-primary-fixed-variant":"#004d62","on-surface":"#0b1c30","inverse-surface":"#213145","surface-container-lowest":"#ffffff","on-secondary-container":"#00476e","on-primary-container":"#d3f1ff","on-primary":"#ffffff","tertiary-container":"#4e6e8b","secondary-fixed":"#cce5ff","tertiary":"#355671","error-container":"#ffdad6","on-error":"#ffffff","primary-fixed-dim":"#81d1f0","secondary-fixed-dim":"#93ccff","tertiary-fixed":"#cde5ff","background":"#f8f9ff","secondary":"#006398","on-primary-fixed":"#001f29","surface-dim":"#cbdbf5","primary":"#005a71","on-secondary":"#ffffff","on-error-container":"#93000a","surface-container-highest":"#d3e4fe","on-secondary-fixed-variant":"#004b73","on-background":"#0b1c30","surface-container-high":"#dce9ff","surface-container-low":"#eff4ff","outline-variant":"#bec8cd","inverse-on-surface":"#eaf1ff","on-secondary-fixed":"#001d31","primary-container":"#0e7490","surface-bright":"#f8f9ff","inverse-primary":"#81d1f0","tertiary-fixed-dim":"#a9caeb","surface-variant":"#d3e4fe","surface-container":"#e5eeff","surface":"#f8f9ff","surface-tint":"#006781","on-tertiary-fixed":"#001d32","on-surface-variant":"#3f484c","error":"#ba1a1a","on-tertiary":"#ffffff"},"borderRadius":{"DEFAULT":"0.25rem","lg":"0.5rem","xl":"0.75rem","full":"9999px"},"spacing":{"space-lg":"1.5rem","space-md":"1rem","gutter-mobile":"0.75rem","space-xl":"2.5rem","margin-mobile":"1rem","gutter":"1.25rem","space-xs":"0.25rem","margin":"2rem","space-sm":"0.5rem"},"fontFamily":{"body-sm":["Inter"],"label-sm":["Inter"],"headline-lg":["Plus Jakarta Sans"],"headline-lg-mobile":["Plus Jakarta Sans"],"data-metric":["Plus Jakarta Sans"],"body-lg":["Inter"],"body-md":["Inter"],"label-lg":["Inter"],"headline-xl-mobile":["Plus Jakarta Sans"],"label-md":["Inter"],"headline-md":["Plus Jakarta Sans"],"headline-xl":["Plus Jakarta Sans"]},"fontSize":{"body-sm":["13px",{"lineHeight":"18px","fontWeight":"400"}],"label-sm":["11px",{"lineHeight":"14px","fontWeight":"600"}],"headline-lg":["32px",{"lineHeight":"40px","fontWeight":"600"}],"headline-lg-mobile":["26px",{"lineHeight":"34px","fontWeight":"600"}],"data-metric":["56px",{"lineHeight":"60px","fontWeight":"800"}],"body-lg":["18px",{"lineHeight":"28px","fontWeight":"400"}],"body-md":["15px",{"lineHeight":"22px","fontWeight":"400"}],"label-lg":["14px",{"lineHeight":"20px","fontWeight":"600"}],"headline-xl-mobile":["32px",{"lineHeight":"40px","fontWeight":"700"}],"label-md":["12px",{"lineHeight":"16px","fontWeight":"500"}],"headline-md":["22px",{"lineHeight":"28px","fontWeight":"600"}],"headline-xl":["44px",{"lineHeight":"52px","fontWeight":"700"}]}}}}</script></head><body class="bg-surface font-body-md text-on-surface antialiased"><header class="fixed top-0 left-0 right-0 w-full z-50 bg-surface/85 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)]"><div class="h-20 w-full px-margin flex items-center justify-between gap-space-md"><div class="flex items-center gap-space-lg shrink-0"><div class="flex items-center gap-space-sm"><img alt="AeroGuide Logo" class="h-8 w-auto object-contain" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCMl5EBOByWhFKz9ksDLheR7IDGJwUHCudGjZmuFNNLukuhhnI4-Vpwg5ig7XG9sCXVdgnEr34dNrGyas-qDApOJ4lNV5jwBcYA4yJu51txx-YN-YbXj82xZB2ujO1iuyj9sIkTwElBgwVFIMP6pCJF1wrbp6l0G0G2cANjdREb6tml7HJzgESFyaAS_n2JNvY6J38w9adtGR7xVzHEIU7g-93J5aFdyrWmfCNwvdQE"/><div class="flex flex-col"><span class="font-headline-md text-headline-md tracking-tight text-primary leading-none">AeroGuide</span><span class="font-label-sm text-label-sm text-outline mt-0.5">Atmospheric Intelligence</span></div></div><div class="hidden xl:flex items-center gap-space-xs bg-surface-container-low px-3 py-1 rounded-full text-on-surface-variant"><span class="relative flex h-2 w-2 mr-1"><span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary opacity-75"></span><span class="relative inline-flex rounded-full h-2 w-2 bg-primary"></span></span><span class="font-label-sm text-label-sm text-on-surface-variant">CPCB CAAQMS Station live sync 4m ago</span></div><button class="hidden sm:flex items-center gap-space-xs bg-surface-container-lowest px-3 py-1.5 rounded-full text-on-surface shadow-[0_1px_4px_rgba(8,47,73,0.06)] hover:bg-surface-container-low transition-colors" type="button"><span class="material-symbols-outlined text-primary text-[18px]">location_on</span><span class="font-label-md text-label-md font-semibold truncate max-w-[210px]">South Delhi — Sector 12 / Hauz Khas</span><span class="font-label-sm text-label-sm text-outline">(1.8 km sensor)</span><span class="material-symbols-outlined text-outline text-[16px]">expand_more</span></button></div><nav class="hidden lg:flex items-center gap-1 bg-surface-container-low/70 p-1.5 rounded-full" data-active-classes="bg-primary-container text-on-primary font-semibold shadow-[0_2px_6px_rgba(14,116,144,0.25)]"><a class="font-label-md text-label-md px-3.5 py-1.5 rounded-full text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-all" data-path="live-aqi-and-diagnostics" href="#">Live AQI &amp; Diagnostics</a><a class="font-label-md text-label-md px-3.5 py-1.5 rounded-full text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-all" data-path="indoor-air-and-iaq-index" href="#">Indoor Air &amp; IAQ Index</a><a aria-current="page" class="px-3.5 py-1.5 rounded-full transition-all bg-primary-container text-on-primary font-semibold shadow-[0_2px_6px_rgba(14,116,144,0.25)]" data-path="ai-health-recommendations" href="#">AI Health Recommendations</a><a class="font-label-md text-label-md px-3.5 py-1.5 rounded-full text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-all" data-path="sustainable-commute-and-routines" href="#">Sustainable Commute &amp; Routines</a><a class="font-label-md text-label-md px-3.5 py-1.5 rounded-full text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-all" data-path="community-action" href="#">Community Action</a></nav><div class="flex items-center gap-space-sm shrink-0"><div class="hidden md:flex items-center bg-surface-container-lowest px-3 py-1.5 rounded-full shadow-[0_1px_4px_rgba(8,47,73,0.04)] focus-within:ring-2 focus-within:ring-primary-container"><span class="material-symbols-outlined text-outline text-[20px] mr-2">search</span><input class="bg-transparent font-body-sm text-body-sm text-on-surface placeholder:text-outline focus:outline-none w-44 lg:w-48" placeholder="Search sensor, PM2.5, city..." type="text"/></div><button aria-label="AQI alerts" class="relative p-2 rounded-full text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" type="button"><span class="material-symbols-outlined text-[22px]">notifications</span><span class="absolute top-1.5 right-1.5 h-2 w-2 rounded-full bg-error"></span></button><button class="flex items-center gap-2 p-1 rounded-full hover:bg-surface-container transition-colors" type="button"><img alt="Profile" class="w-8 h-8 rounded-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBBbG5UnioxBSuJnzcBLE8B925TlOKZPpzsQCCwLY42mYmAuWU6H3OyF10FnbrWndPG2VT14YeiU6FebBTsTeU1Gi5XKmvGJ0BNyBp8f-qGjC8K-n_gZYqoT4mRd2NlvwX1Y3gBh2HI2fGLNh3YATEiUAIzI0IQiDzrR-7Z6P4JHz6agsHq6VRyExjNeR0YyZbCciLKP9yFltMvhmk8_UZTBIwtFoikau_4OKRqz3hz"/></button></div></div></header><main class="w-full pt-20 bg-surface min-h-[calc(100vh-140px)]"><div class="flex flex-col w-full">
+<!-- Atmospheric Telemetry Gradient Strip & Top Health Alert Bar -->
+<section class="w-full px-margin py-space-md bg-gradient-to-r from-surface-container-low via-surface-container to-surface-container-low">
+<div class="max-w-7xl mx-auto flex flex-col md:flex-row md:items-center justify-between gap-space-md">
+<!-- Active Profile Capsule -->
+<div class="flex items-center gap-space-md flex-wrap">
+<div class="flex items-center gap-space-sm bg-surface-container-lowest px-space-md py-2 rounded-full shadow-sm">
+<span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-primary-container text-on-primary">
+<span class="material-symbols-outlined text-[18px]">medical_services</span>
+</span>
+<div class="flex flex-col min-w-0">
+<span class="font-label-sm text-label-sm text-outline uppercase tracking-wider">Active Health Profile</span>
+<span class="font-label-lg text-label-lg text-on-surface font-semibold truncate max-w-xs sm:max-w-md">Sensitive / Family Profile (Asthma active, 1 Child &lt; 5y, Runner)</span>
+</div>
+</div>
+<div class="relative inline-block text-left" id="profileDropdownContainer">
+<button class="inline-flex items-center gap-space-xs px-3.5 py-2 rounded-full bg-surface-container text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-colors font-label-md text-label-md" id="profileDropdownBtn" type="button">
+<span>Switch Profile</span>
+<span class="material-symbols-outlined text-[18px]">tune</span>
+</button>
+<!-- Profile flyout menu -->
+<div class="hidden absolute left-0 mt-2 w-72 rounded-xl bg-surface-container-lowest shadow-xl p-space-sm z-30" id="profileDropdownMenu">
+<button class="w-full text-left p-space-sm rounded-lg hover:bg-surface-container-low transition-colors flex items-center justify-between">
+<div>
+<p class="font-label-md text-label-md font-semibold text-primary">Sensitive / Family Profile</p>
+<p class="font-body-sm text-body-sm text-outline">Asthma + Pediatric Exposure</p>
+</div>
+<span class="material-symbols-outlined text-primary text-[20px]">check_circle</span>
+</button>
+<button class="w-full text-left p-space-sm rounded-lg hover:bg-surface-container-low transition-colors flex items-center justify-between">
+<div>
+<p class="font-label-md text-label-md font-semibold text-on-surface">Athletic / Outdoor Runner</p>
+<p class="font-body-sm text-body-sm text-outline">High ventilation volume</p>
+</div>
+</button>
+<button class="w-full text-left p-space-sm rounded-lg hover:bg-surface-container-low transition-colors flex items-center justify-between">
+<div>
+<p class="font-label-md text-label-md font-semibold text-on-surface">Elderly Care &amp; COPD</p>
+<p class="font-body-sm text-body-sm text-outline">Strict low PM2.5 tolerance</p>
+</div>
+</button>
+</div>
+</div>
+</div>
+<!-- Action Export & Share -->
+<div class="flex items-center gap-space-sm">
+<button class="inline-flex items-center gap-space-xs px-4 py-2 rounded-full bg-surface-container-lowest text-primary hover:bg-primary hover:text-on-primary shadow-sm transition-all font-label-md text-label-md" id="exportPdfBtn" type="button">
+<span class="material-symbols-outlined text-[18px]">picture_as_pdf</span>
+<span>Clinical Air Summary</span>
+</button>
+<button class="inline-flex items-center gap-space-xs px-4 py-2 rounded-full bg-secondary-container text-on-secondary-container hover:opacity-95 shadow-sm transition-all font-label-md text-label-md font-semibold" id="shareDocBtn" type="button">
+<span class="material-symbols-outlined text-[18px]">share</span>
+<span>Doctor / Family Share</span>
+</button>
+</div>
+</div>
+</section>
+<!-- Dynamic Risk Index & Atmospheric Context Banner -->
+<section class="w-full px-margin py-space-lg">
+<div class="max-w-7xl mx-auto">
+<div class="rounded-xl bg-surface-container-low p-space-lg relative overflow-hidden shadow-sm">
+<!-- Living gradient accent glow -->
+<div class="absolute -right-24 -top-24 w-96 h-96 rounded-full bg-secondary-container/20 blur-3xl pointer-events-none"></div>
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-space-lg items-center relative z-10">
+<div class="lg:col-span-8 flex flex-col gap-space-xs">
+<div class="flex items-center gap-2">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-label-sm font-label-sm bg-error-container text-on-error-container font-semibold uppercase tracking-wider">
+<span class="w-2 h-2 rounded-full bg-error mr-1.5 animate-pulse"></span>
+                Dynamic Inhalation Risk Alert
+              </span>
+<span class="font-label-sm text-label-sm text-outline">Validated against WHO AQG 2021</span>
+</div>
+<h2 class="font-headline-lg text-headline-lg text-on-surface font-bold tracking-tight">
+              High Inhalation Risk today between 17:00 – 21:00
+            </h2>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-3xl">
+              Atmospheric temperature inversion combined with low evening surface winds (<span class="font-semibold text-on-surface">3 km/h</span>) creates a toxic particulate trap along arterial roads. For child bronchial airways and sensitive asthma pathways, sustained outdoors exertion will trigger acute hyper-reactivity.
+            </p>
+</div>
+<!-- Micro Air Risk Gauge / Metric Display -->
+<div class="lg:col-span-4 flex items-center justify-start lg:justify-end gap-space-md">
+<div class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm flex items-center gap-space-md w-full lg:w-auto">
+<div class="relative w-16 h-16 shrink-0 flex items-center justify-center">
+<!-- Inline SVG Circular Inhalation Index Gauge -->
+<svg class="w-16 h-16 -rotate-90" viewbox="0 0 64 64">
+<circle class="text-surface-container-highest" cx="32" cy="32" fill="none" r="28" stroke="currentColor" stroke-width="6"></circle>
+<circle class="text-error" cx="32" cy="32" fill="none" r="28" stroke="currentColor" stroke-dasharray="175.9" stroke-dashoffset="48" stroke-linecap="round" stroke-width="6"></circle>
+</svg>
+<div class="absolute inset-0 flex flex-col items-center justify-center text-center">
+<span class="font-label-lg text-label-lg font-bold text-error leading-none">8.4</span>
+<span class="font-label-sm text-[9px] text-outline leading-none mt-0.5">/10 RISK</span>
+</div>
+</div>
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-outline uppercase font-semibold">Peak Window Forecast</span>
+<span class="font-headline-md text-headline-md text-on-surface font-bold leading-tight">185 µg/m³</span>
+<span class="font-body-sm text-body-sm text-error font-medium">3.7× WHO 24h Guideline</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- SECTION 5: ACTIONABLE FRAMEWORK ("WHAT -> HOW -> WHY" GenAI CARDS) -->
+<section class="w-full px-margin py-space-md">
+<div class="max-w-7xl mx-auto flex flex-col gap-space-lg">
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-space-sm">
+<div>
+<div class="flex items-center gap-2 mb-1">
+<span class="material-symbols-outlined text-primary text-[20px]">psychology</span>
+<span class="font-label-sm text-label-sm font-semibold uppercase tracking-wider text-primary">Component 2 Engine · Real-Time Clinical Disaggregation</span>
+</div>
+<h3 class="font-headline-lg text-headline-lg font-bold text-on-surface">Personalized Prescription &amp; Exposure Interventions</h3>
+</div>
+<p class="font-label-md text-label-md text-outline">Synthesis of South Delhi CAAQMS station telemetry + User Bio-Context</p>
+</div>
+<!-- Grid of Structured What-How-Why Cards -->
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-space-lg">
+<!-- CARD 1: PM2.5 Spike Mitigation -->
+<article class="flex flex-col rounded-xl bg-surface-container-lowest shadow-md overflow-hidden hover:shadow-xl transition-all duration-300">
+<!-- Card Header & Badge -->
+<div class="p-space-md bg-gradient-to-b from-error-container/40 to-transparent flex items-center justify-between">
+<div class="flex items-center gap-space-xs">
+<span class="p-1.5 rounded-lg bg-surface-container-lowest text-error">
+<span class="material-symbols-outlined text-[20px]">sprint</span>
+</span>
+<div>
+<span class="font-label-sm text-label-sm text-error uppercase font-bold tracking-wide">PM2.5 Hazard Spike</span>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Evening Exercise &amp; Pediatric Care</p>
+</div>
+</div>
+<span class="px-2.5 py-1 rounded-full bg-error text-on-error font-label-sm text-label-sm font-bold">185 µg/m³</span>
+</div>
+<!-- Structured What / How / Why Segments -->
+<div class="p-space-lg flex flex-col gap-space-md flex-1">
+<!-- WHAT -->
+<div class="flex flex-col gap-1">
+<div class="flex items-center gap-2">
+<span class="px-2 py-0.5 rounded bg-surface-container text-primary font-label-sm text-label-sm uppercase font-bold tracking-wider">What</span>
+<span class="font-label-sm text-label-sm text-outline">Immediate Directive</span>
+</div>
+<p class="font-headline-md text-headline-md font-bold text-on-surface leading-snug">
+                Reschedule your 6:00 PM outdoor run to 7:30 AM tomorrow.
+              </p>
+</div>
+<!-- Visual Particulate Infiltration Schematic -->
+<div class="p-space-sm rounded-lg bg-surface-container-low flex items-center justify-between text-on-surface-variant">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-[20px]">air</span>
+<span class="font-body-sm text-body-sm font-medium">Fine Aerosol Penetration:</span>
+</div>
+<span class="font-label-md text-label-md text-error font-bold">Alveolar Deep Influx (≤2.5µm)</span>
+</div>
+<!-- HOW -->
+<div class="flex flex-col gap-1">
+<div class="flex items-center gap-2">
+<span class="px-2 py-0.5 rounded bg-surface-container text-secondary font-label-sm text-label-sm uppercase font-bold tracking-wider">How</span>
+<span class="font-label-sm text-label-sm text-outline">Actionable Protocol</span>
+</div>
+<ul class="font-body-md text-body-md text-on-surface-variant flex flex-col gap-1.5 pl-1">
+<li class="flex items-start gap-2">
+<span class="material-symbols-outlined text-primary text-[18px] shrink-0 mt-0.5">check_circle</span>
+<span>Transition to indoor treadmill or home mat mobility routine today.</span>
+</li>
+<li class="flex items-start gap-2">
+<span class="material-symbols-outlined text-primary text-[18px] shrink-0 mt-0.5">check_circle</span>
+<span>Seal external perimeter doors &amp; set HEPA purifier to auto-boost.</span>
+</li>
+<li class="flex items-start gap-2">
+<span class="material-symbols-outlined text-primary text-[18px] shrink-0 mt-0.5">check_circle</span>
+<span>Wear a fitted N95/KN95 respirator if forced outdoors near arterial roads.</span>
+</li>
+</ul>
+</div>
+<!-- WHY -->
+<div class="flex flex-col gap-1.5 bg-surface-container-low p-space-md rounded-xl mt-auto">
+<div class="flex items-center gap-2">
+<span class="px-2 py-0.5 rounded bg-surface-container-highest text-tertiary font-label-sm text-label-sm uppercase font-bold tracking-wider">Why</span>
+<span class="font-label-sm text-label-sm text-outline">Scientific Justification</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant leading-relaxed">
+                PM2.5 is currently <strong class="text-on-surface">185 µg/m³ (3.7x WHO safe threshold)</strong>. Particulate matter ≤2.5µm evades upper airway ciliary clearance, penetrating deep into terminal lung alveoli directly into systemic circulation to spark cardiovascular stress and acute bronchospasms, aggravated by stagnant 3 km/h micro-winds.
+              </p>
+</div>
+<!-- Evidence Citation Badge -->
+<div class="pt-2 flex items-center justify-between">
+<span class="inline-flex items-center gap-1 font-label-sm text-label-sm text-outline">
+<span class="material-symbols-outlined text-[16px]">verified</span>
+                WHO AQG 2021 &amp; Lancet Respiratory Model
+              </span>
+<button class="text-primary hover:text-secondary font-label-sm text-label-sm font-semibold flex items-center gap-0.5">
+<span>View Study</span>
+<span class="material-symbols-outlined text-[14px]">arrow_forward</span>
+</button>
+</div>
+</div>
+</article>
+<!-- CARD 2: Traffic NO2 Rush Hour -->
+<article class="flex flex-col rounded-xl bg-surface-container-lowest shadow-md overflow-hidden hover:shadow-xl transition-all duration-300">
+<!-- Card Header & Badge -->
+<div class="p-space-md bg-gradient-to-b from-secondary-container/30 to-transparent flex items-center justify-between">
+<div class="flex items-center gap-space-xs">
+<span class="p-1.5 rounded-lg bg-surface-container-lowest text-secondary">
+<span class="material-symbols-outlined text-[20px]">directions_car</span>
+</span>
+<div>
+<span class="font-label-sm text-label-sm text-secondary uppercase font-bold tracking-wide">NO2 Traffic Rush Grid</span>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Cabin Airflow &amp; Routing</p>
+</div>
+</div>
+<span class="px-2.5 py-1 rounded-full bg-secondary text-on-secondary font-label-sm text-label-sm font-bold">112 ppb</span>
+</div>
+<!-- Structured What / How / Why Segments -->
+<div class="p-space-lg flex flex-col gap-space-md flex-1">
+<!-- WHAT -->
+<div class="flex flex-col gap-1">
+<div class="flex items-center gap-2">
+<span class="px-2 py-0.5 rounded bg-surface-container text-primary font-label-sm text-label-sm uppercase font-bold tracking-wider">What</span>
+<span class="font-label-sm text-label-sm text-outline">Immediate Directive</span>
+</div>
+<p class="font-headline-md text-headline-md font-bold text-on-surface leading-snug">
+                Alter evening commute route and vehicle cabin airflow.
+              </p>
+</div>
+<!-- Cabin Infiltration Reduction Visual -->
+<div class="p-space-sm rounded-lg bg-surface-container-low flex items-center justify-between text-on-surface-variant">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary text-[20px]">sync</span>
+<span class="font-body-sm text-body-sm font-medium">Recirculation Mode Protection:</span>
+</div>
+<span class="font-label-md text-label-md text-primary font-bold">70% Less Particle Intake</span>
+</div>
+<!-- HOW -->
+<div class="flex flex-col gap-1">
+<div class="flex items-center gap-2">
+<span class="px-2 py-0.5 rounded bg-surface-container text-secondary font-label-sm text-label-sm uppercase font-bold tracking-wider">How</span>
+<span class="font-label-sm text-label-sm text-outline">Actionable Protocol</span>
+</div>
+<ul class="font-body-md text-body-md text-on-surface-variant flex flex-col gap-1.5 pl-1">
+<li class="flex items-start gap-2">
+<span class="material-symbols-outlined text-primary text-[18px] shrink-0 mt-0.5">check_circle</span>
+<span>Bypass the Inner Ring Road bottle-neck; navigate via Green Ridge bypass.</span>
+</li>
+<li class="flex items-start gap-2">
+<span class="material-symbols-outlined text-primary text-[18px] shrink-0 mt-0.5">check_circle</span>
+<span>Engage 100% HVAC Recirculation mode before entering stop-and-go zones.</span>
+</li>
+<li class="flex items-start gap-2">
+<span class="material-symbols-outlined text-primary text-[18px] shrink-0 mt-0.5">check_circle</span>
+<span>Keep toddler in rear passenger compartment where cabin dilution is highest.</span>
+</li>
+</ul>
+</div>
+<!-- WHY -->
+<div class="flex flex-col gap-1.5 bg-surface-container-low p-space-md rounded-xl mt-auto">
+<div class="flex items-center gap-2">
+<span class="px-2 py-0.5 rounded bg-surface-container-highest text-tertiary font-label-sm text-label-sm uppercase font-bold tracking-wider">Why</span>
+<span class="font-label-sm text-label-sm text-outline">Scientific Justification</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant leading-relaxed">
+                Recirculating vehicle cabin air physically seals the interior from raw exhaust gases, preventing up to <strong class="text-on-surface">70% of ambient NO2 and ultrafine diesel soot</strong> from reaching passenger lungs during congested peak gridlock. Diesel exhaust particles irritate bronchial lining within minutes.
+              </p>
+</div>
+<!-- Evidence Citation Badge -->
+<div class="pt-2 flex items-center justify-between">
+<span class="inline-flex items-center gap-1 font-label-sm text-label-sm text-outline">
+<span class="material-symbols-outlined text-[16px]">verified</span>
+                EPA Environmental Health &amp; Vehicle Aerosol Study
+              </span>
+<button class="text-primary hover:text-secondary font-label-sm text-label-sm font-semibold flex items-center gap-0.5">
+<span>Route Telemetry</span>
+<span class="material-symbols-outlined text-[14px]">arrow_forward</span>
+</button>
+</div>
+</div>
+</article>
+<!-- CARD 3: Afternoon Ground-Level Ozone O3 Alert -->
+<article class="flex flex-col rounded-xl bg-surface-container-lowest shadow-md overflow-hidden hover:shadow-xl transition-all duration-300">
+<!-- Card Header & Badge -->
+<div class="p-space-md bg-gradient-to-b from-secondary-fixed/40 to-transparent flex items-center justify-between">
+<div class="flex items-center gap-space-xs">
+<span class="p-1.5 rounded-lg bg-surface-container-lowest text-primary">
+<span class="material-symbols-outlined text-[20px]">wb_sunny</span>
+</span>
+<div>
+<span class="font-label-sm text-label-sm text-primary uppercase font-bold tracking-wide">Photochemical O3 Peak</span>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Afternoon Solar Oxidation Alert</p>
+</div>
+</div>
+<span class="px-2.5 py-1 rounded-full bg-primary text-on-primary font-label-sm text-label-sm font-bold">142 µg/m³</span>
+</div>
+<!-- Structured What / How / Why Segments -->
+<div class="p-space-lg flex flex-col gap-space-md flex-1">
+<!-- WHAT -->
+<div class="flex flex-col gap-1">
+<div class="flex items-center gap-2">
+<span class="px-2 py-0.5 rounded bg-surface-container text-primary font-label-sm text-label-sm uppercase font-bold tracking-wider">What</span>
+<span class="font-label-sm text-label-sm text-outline">Immediate Directive</span>
+</div>
+<p class="font-headline-md text-headline-md font-bold text-on-surface leading-snug">
+                Avoid high-intensity outdoor cardio between 1:00 PM – 4:30 PM.
+              </p>
+</div>
+<!-- Mask Ineffectiveness Fact Callout -->
+<div class="p-space-sm rounded-lg bg-surface-container-low flex items-center justify-between text-on-surface-variant">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-error text-[20px]">warning</span>
+<span class="font-body-sm text-body-sm font-medium">Surgical/Cloth Mask Filtration:</span>
+</div>
+<span class="font-label-md text-label-md text-error font-bold">0% (Gas Molecule)</span>
+</div>
+<!-- HOW -->
+<div class="flex flex-col gap-1">
+<div class="flex items-center gap-2">
+<span class="px-2 py-0.5 rounded bg-surface-container text-secondary font-label-sm text-label-sm uppercase font-bold tracking-wider">How</span>
+<span class="font-label-sm text-label-sm text-outline">Actionable Protocol</span>
+</div>
+<ul class="font-body-md text-body-md text-on-surface-variant flex flex-col gap-1.5 pl-1">
+<li class="flex items-start gap-2">
+<span class="material-symbols-outlined text-primary text-[18px] shrink-0 mt-0.5">check_circle</span>
+<span>Shift toddler play sessions and park strolls to before 10:00 AM or post-sunset.</span>
+</li>
+<li class="flex items-start gap-2">
+<span class="material-symbols-outlined text-primary text-[18px] shrink-0 mt-0.5">check_circle</span>
+<span>Note: Standard particulate masks (N95/KN95) do not capture gaseous ozone.</span>
+</li>
+<li class="flex items-start gap-2">
+<span class="material-symbols-outlined text-primary text-[18px] shrink-0 mt-0.5">check_circle</span>
+<span>Operate indoor activated carbon filtration to chemically absorb ambient O3.</span>
+</li>
+</ul>
+</div>
+<!-- WHY -->
+<div class="flex flex-col gap-1.5 bg-surface-container-low p-space-md rounded-xl mt-auto">
+<div class="flex items-center gap-2">
+<span class="px-2 py-0.5 rounded bg-surface-container-highest text-tertiary font-label-sm text-label-sm uppercase font-bold tracking-wider">Why</span>
+<span class="font-label-sm text-label-sm text-outline">Scientific Justification</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant leading-relaxed">
+                Ground-level Ozone (O3) is a secondary pollutant formed when <strong class="text-on-surface">solar ultraviolet radiation photo-chemically reacts with vehicle NOx and VOCs</strong>. Inhaling O3 acts as a chemical oxidant, blistering delicate epithelial tissue in airway walls and precipitating asthma exacerbation.
+              </p>
+</div>
+<!-- Evidence Citation Badge -->
+<div class="pt-2 flex items-center justify-between">
+<span class="inline-flex items-center gap-1 font-label-sm text-label-sm text-outline">
+<span class="material-symbols-outlined text-[16px]">verified</span>
+                WHO Clean Air Framework &amp; CPCB Atmospheric Chem
+              </span>
+<button class="text-primary hover:text-secondary font-label-sm text-label-sm font-semibold flex items-center gap-0.5">
+<span>Ozone Diurnal Curve</span>
+<span class="material-symbols-outlined text-[14px]">arrow_forward</span>
+</button>
+</div>
+</div>
+</article>
+</div>
+</div>
+</section>
+<!-- INTERACTIVE AI CONSULTATION & QUERY BAR -->
+<section class="w-full px-margin py-space-xl">
+<div class="max-w-7xl mx-auto flex flex-col gap-space-md">
+<div class="rounded-xl bg-surface-container p-space-lg shadow-md relative overflow-hidden">
+<div class="flex items-center gap-space-sm mb-2">
+<span class="inline-flex p-2 rounded-xl bg-primary text-on-primary">
+<span class="material-symbols-outlined text-[24px]">smart_toy</span>
+</span>
+<div>
+<h4 class="font-headline-md text-headline-md font-bold text-on-surface">AeroGuide AI Clinical Copilot</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Real-time LLM inference over local sensor telemetry, weather models &amp; WHO health indexes</p>
+</div>
+</div>
+<!-- Query Input Bar -->
+<div class="mt-space-md flex flex-col sm:flex-row gap-space-sm items-stretch">
+<div class="relative flex-1 bg-surface-container-lowest rounded-xl shadow-sm flex items-center px-4 py-2 focus-within:ring-2 focus-within:ring-primary">
+<span class="material-symbols-outlined text-outline mr-3">chat</span>
+<input class="w-full bg-transparent font-body-md text-body-md text-on-surface placeholder:text-outline focus:outline-none" id="aiQueryInput" placeholder="Ask AeroGuide AI anything about your air exposure today..." type="text"/>
+<button class="text-outline hover:text-on-surface hidden" id="clearQueryBtn" type="button">
+<span class="material-symbols-outlined text-[18px]">close</span>
+</button>
+</div>
+<button class="px-space-lg py-3 rounded-xl bg-primary text-on-primary hover:bg-primary-container font-label-lg text-label-lg font-semibold flex items-center justify-center gap-2 shadow-sm transition-all" id="submitAiQueryBtn" type="button">
+<span>Analyze Exposure</span>
+<span class="material-symbols-outlined text-[18px]">send</span>
+</button>
+</div>
+<!-- Suggested Prompt Pills -->
+<div class="mt-space-md flex flex-col gap-2">
+<span class="font-label-sm text-label-sm font-semibold uppercase tracking-wider text-outline">Frequent clinical queries for current conditions:</span>
+<div class="flex flex-wrap gap-2">
+<button class="ai-prompt-pill px-3 py-1.5 rounded-full bg-surface-container-lowest text-on-surface hover:bg-primary-container hover:text-on-primary transition-all font-label-md text-label-md shadow-sm flex items-center gap-1.5" data-question="Can I take my toddler to the park at 5 PM today?">
+<span class="material-symbols-outlined text-[16px] text-primary">child_care</span>
+<span>Can I take my toddler to the park at 5 PM?</span>
+</button>
+<button class="ai-prompt-pill px-3 py-1.5 rounded-full bg-surface-container-lowest text-on-surface hover:bg-primary-container hover:text-on-primary transition-all font-label-md text-label-md shadow-sm flex items-center gap-1.5" data-question="Which mask provides the best PM2.5 seal for cycling?">
+<span class="material-symbols-outlined text-[16px] text-secondary">masks</span>
+<span>Which mask provides best PM2.5 seal?</span>
+</button>
+<button class="ai-prompt-pill px-3 py-1.5 rounded-full bg-surface-container-lowest text-on-surface hover:bg-primary-container hover:text-on-primary transition-all font-label-md text-label-md shadow-sm flex items-center gap-1.5" data-question="When is the optimal clean ventilation window for our apartment?">
+<span class="material-symbols-outlined text-[16px] text-tertiary">window</span>
+<span>Clean window for home cross-ventilation?</span>
+</button>
+<button class="ai-prompt-pill px-3 py-1.5 rounded-full bg-surface-container-lowest text-on-surface hover:bg-primary-container hover:text-on-primary transition-all font-label-md text-label-md shadow-sm flex items-center gap-1.5" data-question="What preventative asthma inhaler timing is recommended before travel?">
+<span class="material-symbols-outlined text-[16px] text-error">cloud_download</span>
+<span>Asthma inhaler protocol for commute?</span>
+</button>
+</div>
+</div>
+<!-- Live Response Output Card (Preloaded with Contextual AI Response) -->
+<div class="mt-space-lg p-space-md rounded-xl bg-surface-container-lowest shadow-sm flex flex-col gap-space-sm" id="aiResponsePanel">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="inline-flex w-3 h-3 rounded-full bg-primary animate-ping"></span>
+<span class="font-label-md text-label-md font-bold text-primary" id="aiResponseTitle">Synthesized AI Response · Active Query</span>
+</div>
+<span class="font-label-sm text-label-sm text-outline">Evidence Confidence: 99.4% · Medical Guideline RAG</span>
+</div>
+<div class="font-body-md text-body-md text-on-surface-variant space-y-2" id="aiResponseContent">
+<p>
+<strong class="text-on-surface">Answer for Active Family Profile:</strong> At 5:00 PM today, ambient PM2.5 in your localized zone will surge to <strong class="text-error">170–185 µg/m³</strong>. For a child under 5, respiratory ventilation rate per kilogram of body weight is roughly double that of an adult.
+            </p>
+<p>
+<strong class="text-primary">Recommendation:</strong> Do NOT visit outdoor parks after 4:30 PM. Move play activities indoors to a filtered space or reschedule park outings to 8:00 AM tomorrow when nocturnal settling and fresh morning convection bring PM2.5 under 65 µg/m³.
+            </p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- MODAL / DRAWER: CLINICAL SHARE & PDF PREVIEW -->
+<div class="fixed inset-0 z-50 bg-inverse-surface/50 backdrop-blur-sm hidden items-center justify-center p-4" id="shareModal">
+<div class="w-full max-w-xl rounded-xl bg-surface-container-lowest shadow-2xl p-space-lg flex flex-col gap-space-md max-h-[90vh] overflow-y-auto">
+<div class="flex items-center justify-between pb-space-sm border-b border-surface-container">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-[24px]">assignment_turned_in</span>
+<h5 class="font-headline-md text-headline-md font-bold text-on-surface">Clinical Air Exposure Card</h5>
+</div>
+<button class="p-1 rounded-full text-outline hover:text-on-surface hover:bg-surface-container" id="closeShareModal" type="button">
+<span class="material-symbols-outlined">close</span>
+</button>
+</div>
+<!-- Card Preview Mockup -->
+<div class="p-space-md rounded-xl bg-surface-container-low flex flex-col gap-space-xs text-on-surface">
+<div class="flex justify-between items-start">
+<div>
+<span class="font-label-sm text-label-sm text-primary uppercase font-bold tracking-wider">AeroGuide Clinical Telemetry</span>
+<h6 class="font-label-lg text-label-lg font-bold">Patient / Profile: Sensitive Family Unit</h6>
+</div>
+<span class="px-2 py-1 rounded bg-error-container text-on-error-container font-label-sm text-label-sm font-semibold">High Exposure Day</span>
+</div>
+<div class="grid grid-cols-2 gap-2 mt-2 font-body-sm text-body-sm">
+<div><span class="text-outline">Station:</span> Sector 12 CAAQMS</div>
+<div><span class="text-outline">Avg Daily PM2.5:</span> 164 µg/m³</div>
+<div><span class="text-outline">Peak Hour:</span> 18:00 - 20:30</div>
+<div><span class="text-outline">Bronchial Risk Index:</span> 8.4/10</div>
+</div>
+<div class="mt-2 pt-2 border-t border-surface-container-high font-body-sm text-body-sm text-on-surface-variant">
+<p><strong>Primary Doctor Action:</strong> Adjust controller inhaler dosage schedule; avoid outdoor activity windows between 17:00 and 21:00. Use certified N95 for necessary transit.</p>
+</div>
+</div>
+<!-- Action Buttons -->
+<div class="flex flex-col sm:flex-row gap-space-sm justify-end pt-2">
+<button class="px-4 py-2 rounded-xl bg-surface-container hover:bg-surface-container-high text-on-surface font-label-md text-label-md flex items-center justify-center gap-2" id="downloadPdfAction" type="button">
+<span class="material-symbols-outlined text-[18px]">download</span>
+<span>Download PDF Document</span>
+</button>
+<button class="px-4 py-2 rounded-xl bg-primary text-on-primary hover:bg-primary-container font-label-md text-label-md font-semibold flex items-center justify-center gap-2" id="whatsappShareAction" type="button">
+<span class="material-symbols-outlined text-[18px]">send</span>
+<span>Share via WhatsApp</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Micro-interaction Inline Script -->
+<script>
+    (function initAeroGuideHealth() {
+      // Profile Dropdown Toggle
+      const profileBtn = document.getElementById('profileDropdownBtn');
+      const profileMenu = document.getElementById('profileDropdownMenu');
+      if (profileBtn && profileMenu) {
+        profileBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          profileMenu.classList.toggle('hidden');
+        });
+        document.addEventListener('click', () => {
+          profileMenu.classList.add('hidden');
+        });
+      }
+
+      // AI Consultation Pills & Query Engine Mock
+      const queryInput = document.getElementById('aiQueryInput');
+      const submitBtn = document.getElementById('submitAiQueryBtn');
+      const clearBtn = document.getElementById('clearQueryBtn');
+      const responseTitle = document.getElementById('aiResponseTitle');
+      const responseContent = document.getElementById('aiResponseContent');
+      const pills = document.querySelectorAll('.ai-prompt-pill');
+
+      const simulatedDatabase = {
+        "Can I take my toddler to the park at 5 PM?": {
+          title: "Inhalation Hazard Alert · Pediatric Guidance (Under 5)",
+          content: "<p><strong class='text-on-surface'>Answer:</strong> High health risk. Outdoor PM2.5 spikes to 185 µg/m³ at 5:00 PM due to temperature inversion and early evening traffic. Toddlers breathe 50% more air per pound than adults, accelerating particulate deposition in alveolar passages.</p><p><strong class='text-primary'>Action:</strong> Keep your toddler indoors in a HEPA-filtered room. Safest park play window is 7:30 AM to 9:30 AM tomorrow morning.</p>"
+        },
+        "Which mask provides best PM2.5 seal?": {
+          title: "Respiratory PPE Clinical Evaluation",
+          content: "<p><strong class='text-on-surface'>Answer:</strong> A cup-style or duckbill <strong>NIOSH-approved N95 or FFP2 respirator with dual headbands</strong> provides 95%+ filtration with minimum leakage. Standard ear-loop surgical masks suffer 30-50% facial bypass leakage during exercise.</p><p><strong class='text-primary'>Note for High O3:</strong> Remember that even N95 masks do not stop ground-level ozone gas; for ozone peaks, time-shifting outdoor exercise is the only clinical preventative.</p>"
+        },
+        "Clean window for home cross-ventilation?": {
+          title: "Micro-Meteorological Dispersion Analysis",
+          content: "<p><strong class='text-on-surface'>Answer:</strong> The best natural ventilation window for South Delhi today is between <strong>11:30 AM and 1:30 PM</strong>. Solar surface warming elevates the atmospheric planetary boundary layer, dispersing ground particles down to ~62 µg/m³ before photochemical ozone spikes.</p><p><strong class='text-primary'>Guidance:</strong> Open opposing north-south windows for 20 minutes maximum with exhaust fans active.</p>"
+        },
+        "Asthma inhaler protocol for commute?": {
+          title: "Clinical Pre-Exposure Protocol",
+          content: "<p><strong class='text-on-surface'>Answer:</strong> If taking arterial routes during rush hour (17:00–20:00), administer your prescribed short-acting beta-agonist (SABA) rescue inhaler 15–20 minutes prior to outdoor departure as agreed in your action plan.</p><p><strong class='text-primary'>Action:</strong> Carry a fitted N95 respirator and switch car ventilation to 100% recirculation mode.</p>"
+        }
+      };
+
+      pills.forEach(pill => {
+        pill.addEventListener('click', () => {
+          const question = pill.getAttribute('data-question');
+          if (queryInput) {
+            queryInput.value = question;
+            if (clearBtn) clearBtn.classList.remove('hidden');
+          }
+          executeMockQuery(question);
+        });
+      });
+
+      if (queryInput && clearBtn) {
+        queryInput.addEventListener('input', () => {
+          if (queryInput.value.length > 0) {
+            clearBtn.classList.remove('hidden');
+          } else {
+            clearBtn.classList.add('hidden');
+          }
+        });
+        clearBtn.addEventListener('click', () => {
+          queryInput.value = '';
+          clearBtn.classList.add('hidden');
+          queryInput.focus();
+        });
+      }
+
+      if (submitBtn && queryInput) {
+        submitBtn.addEventListener('click', () => {
+          const val = queryInput.value.trim();
+          if (val) executeMockQuery(val);
+        });
+        queryInput.addEventListener('keypress', (e) => {
+          if (e.key === 'Enter') {
+            const val = queryInput.value.trim();
+            if (val) executeMockQuery(val);
+          }
+        });
+      }
+
+      function executeMockQuery(q) {
+        if (!responseTitle || !responseContent) return;
+        responseTitle.textContent = "Synthesizing AI Diagnosis...";
+        responseContent.innerHTML = "<div class='flex items-center gap-2 py-4'><span class='material-symbols-outlined animate-spin text-primary'>sync</span><span class='font-label-md text-label-md text-outline'>Retrieving CAAQMS telemetry + WHO Environmental Guidance...</span></div>";
+
+        setTimeout(() => {
+          let matched = null;
+          for (let key in simulatedDatabase) {
+            if (q.toLowerCase().includes(key.toLowerCase().substring(0, 15))) {
+              matched = simulatedDatabase[key];
+              break;
+            }
+          }
+          if (!matched) {
+            matched = {
+              title: "Synthesized Telemetry for: \"" + q + "\"",
+              content: "<p><strong class='text-on-surface'>Diagnostic:</strong> Ambient PM2.5 in your location is presently in the hazardous range (&gt;180 µg/m³). Inhalation volume is elevated for sensitive respiratory profiles.</p><p><strong class='text-primary'>Directive:</strong> Minimize unneeded outdoor exposure, use certified N95 respiratory protection, and shift cardiovascular exertion to tomorrow morning.</p>"
+            };
+          }
+          responseTitle.textContent = matched.title;
+          responseContent.innerHTML = matched.content;
+        }, 400);
+      }
+
+      // Share / Export Modal Logic
+      const exportPdfBtn = document.getElementById('exportPdfBtn');
+      const shareDocBtn = document.getElementById('shareDocBtn');
+      const shareModal = document.getElementById('shareModal');
+      const closeShareModal = document.getElementById('closeShareModal');
+      const downloadPdfAction = document.getElementById('downloadPdfAction');
+      const whatsappShareAction = document.getElementById('whatsappShareAction');
+
+      function openModal() {
+        if (shareModal) {
+          shareModal.classList.remove('hidden');
+          shareModal.classList.add('flex');
+        }
+      }
+
+      function closeModal() {
+        if (shareModal) {
+          shareModal.classList.add('hidden');
+          shareModal.classList.remove('flex');
+        }
+      }
+
+      if (exportPdfBtn) exportPdfBtn.addEventListener('click', openModal);
+      if (shareDocBtn) shareDocBtn.addEventListener('click', openModal);
+      if (closeShareModal) closeShareModal.addEventListener('click', closeModal);
+
+      if (shareModal) {
+        shareModal.addEventListener('click', (e) => {
+          if (e.target === shareModal) closeModal();
+        });
+      }
+
+      if (downloadPdfAction) {
+        downloadPdfAction.addEventListener('click', () => {
+          downloadPdfAction.innerHTML = "<span class='material-symbols-outlined animate-spin text-[18px]'>sync</span><span>Generating PDF...</span>";
+          setTimeout(() => {
+            downloadPdfAction.innerHTML = "<span class='material-symbols-outlined text-[18px]'>check</span><span>Summary Downloaded!</span>";
+            setTimeout(closeModal, 1000);
+          }, 700);
+        });
+      }
+
+      if (whatsappShareAction) {
+        whatsappShareAction.addEventListener('click', () => {
+          const shareText = encodeURIComponent("AeroGuide Clinical Alert: High PM2.5 (185 µg/m³) detected in South Delhi. Action: Avoid outdoor exercise 17:00-21:00, use N95 masks.");
+          window.open("https://api.whatsapp.com/send?text=" + shareText, "_blank");
+          closeModal();
+        });
+      }
+    })();
+  </script>
+</div></main><footer class="w-full bg-surface-container-low mt-space-xl py-space-lg"><div class="w-full px-margin flex flex-col md:flex-row items-center justify-between gap-space-md font-body-sm text-body-sm text-on-surface-variant"><div class="flex items-center gap-space-sm"><span class="font-headline-md text-headline-md text-primary">AeroGuide</span><span class="text-outline">|</span><span>Real-Time Atmospheric Physics &amp; Health Telemetry</span></div><div class="flex items-center gap-space-lg"><a class="hover:text-on-surface transition-colors font-label-md text-label-md" data-path="live-aqi-and-diagnostics" href="#">Air Quality Index</a><a class="hover:text-on-surface transition-colors font-label-md text-label-md" data-path="indoor-air-and-iaq-index" href="#">IAQ Sensor Network</a><a class="hover:text-on-surface transition-colors font-label-md text-label-md" data-path="ai-health-recommendations" href="#">Medical Guidelines</a><a class="hover:text-on-surface transition-colors font-label-md text-label-md" data-path="sustainable-commute-and-routines" href="#">Clean Routes</a></div><div class="text-outline text-label-sm font-label-sm">© 2025 AeroGuide Environmental Dynamics. Micro-mesh data authenticated.</div></div></footer></body></html>
