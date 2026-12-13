@@ -20,6 +20,10 @@ npm run build --prefix E:\AeroGuide\src\AeroGuide.Web
 
 The deployable static output is `src/AeroGuide.Web/dist`. The included `vercel.json` enables client-side route refresh.
 
+## Deploy to Vercel
+
+Import the repository into Vercel with the repository root as the project root. The root `vercel.json` installs the frontend dependencies, runs the Vite production build, publishes `src/AeroGuide.Web/dist`, and enables client-side route refresh. No serverless functions or secrets are required.
+
 ## Data and privacy
 
 - Primary browser-accessible provider: Open-Meteo air-quality and weather APIs.

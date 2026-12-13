@@ -1,4 +1,7 @@
 {
+  "installCommand": "npm ci --prefix src/AeroGuide.Web --include=dev",
+  "buildCommand": "npm --prefix src/AeroGuide.Web run build",
+  "outputDirectory": "src/AeroGuide.Web/dist",
   "rewrites": [
     {
       "source": "/(.*)",
