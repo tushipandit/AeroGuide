@@ -1,6 +1,0 @@
-wwwroot\assets\index-BK2F_Y0X.js
-wwwroot\assets\index-Df-VLNJM.css
-wwwroot\index.html
-E:\AeroGuide\src\AeroGuide.Api\wwwroot\assets\index-BK2F_Y0X.js
-E:\AeroGuide\src\AeroGuide.Api\wwwroot\assets\index-Df-VLNJM.css
-E:\AeroGuide\src\AeroGuide.Api\wwwroot\index.html

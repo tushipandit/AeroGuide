@@ -14,7 +14,7 @@ export default defineConfig({
     },
   },
   build: {
-    outDir: '../AeroGuide.Api/wwwroot',
+    outDir: 'dist',
     emptyOutDir: true,
   },
 })

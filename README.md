@@ -1,40 +1,29 @@
-# AeroGuide — AI-Powered Air Quality Assistance & Sustainability Platform
+# AeroGuide - Browser-Only Environmental Intelligence
 
-AeroGuide is a full-stack `.NET 10` + `React 19` + `TypeScript` + `Tailwind CSS` solution implementing the **Atmospheric Intelligence** platform from [air_quality_assistance_project_plan.md](file:///E:/AeroGuide/air_quality_assistance_project_plan.md) and [DESIGN.md](file:///E:/AeroGuide/stitch_responsive_cross_platform_app/atmospheric_intelligence/DESIGN.md).
+AeroGuide is a static React 19 + TypeScript + Vite application. It retrieves public atmospheric and weather data in the browser, caches the selected location locally, and provides transparent source, forecast, and estimate labeling.
 
-## Solution Structure
+## Run locally
 
-- `AeroGuide.sln` — Visual Studio / .NET solution file
-- `src/AeroGuide.Api/` — ASP.NET Core Minimal API serving live telemetry, recommendation engine, IAQ estimation, commute optimization, community action endpoints, and compiled SPA assets from `wwwroot/`
-- `src/AeroGuide.Web/` — Vite + React + TypeScript + Tailwind CSS frontend
-- `tests/AeroGuide.Api.Tests/` — Service-level verification suite
-- `publish/` — Ready-to-run published application bundle (`AeroGuide.Api.exe` / `AeroGuide.Api.dll` + `wwwroot/`)
-
-## Running the Solution
-
-### Run from the `publish` folder
 ```powershell
-cd E:\AeroGuide\publish
-.\AeroGuide.Api.exe
-```
-Then open `http://localhost:5180` in your browser.
-
-### Run from source
-```powershell
-# Build frontend into src/AeroGuide.Api/wwwroot
-npm run build --prefix E:\AeroGuide\src\AeroGuide.Web
-
-# Run backend + SPA host
-dotnet run --project E:\AeroGuide\src\AeroGuide.Api\AeroGuide.Api.csproj
+cd E:\AeroGuide\src\AeroGuide.Web
+npm install
+npm run dev
 ```
 
-### Run tests
-```powershell
-dotnet run --project E:\AeroGuide\tests\AeroGuide.Api.Tests\AeroGuide.Api.Tests.csproj
-```
+Open `http://localhost:5173`.
 
-### Re-publish
+## Production build
+
 ```powershell
 npm run build --prefix E:\AeroGuide\src\AeroGuide.Web
-dotnet publish E:\AeroGuide\AeroGuide.sln -c Release -o E:\AeroGuide\publish
 ```
+
+The deployable static output is `src/AeroGuide.Web/dist`. The included `vercel.json` enables client-side route refresh.
+
+## Data and privacy
+
+- Primary browser-accessible provider: Open-Meteo air-quality and weather APIs.
+- Atmospheric pollutant values are modelled provider outputs and are never presented as ground-sensor observations.
+- Indoor PM2.5 values are clearly labelled estimates.
+- Location selection and preferences are stored only in browser local storage.
+- No private API keys, application server, database, or Vercel Function is used.

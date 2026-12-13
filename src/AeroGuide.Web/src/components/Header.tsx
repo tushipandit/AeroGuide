@@ -1,11 +1,13 @@
 import { useEffect, useRef, useState } from 'react';
-import { api } from '../api';
+import { api, PRESET_LOCATIONS } from '../api';
+import type { BrowserLocation } from '../api';
 import type {
   CityDirectoryItem,
   NavTab,
-  StationSummary,
   StationTelemetry,
 } from '../types';
+
+type ThemeMode = 'light' | 'dark' | 'system';
 
 interface HeaderProps {
   activeTab: NavTab;
@@ -13,15 +15,18 @@ interface HeaderProps {
   station: StationTelemetry | null;
   directory: CityDirectoryItem[];
   onSelectStation: (stationId: string) => void;
+  onSelectLocation: (location: BrowserLocation) => void;
   activeProfileName: string;
+  theme: ThemeMode;
+  onThemeChange: (theme: ThemeMode) => void;
 }
 
 const NAV_ITEMS: { id: NavTab; label: string }[] = [
-  { id: 'live-aqi-and-diagnostics', label: 'Live AQI & Diagnostics' },
-  { id: 'indoor-air-and-iaq-index', label: 'Indoor Air & IAQ Index' },
-  { id: 'ai-health-recommendations', label: 'AI Health Recommendations' },
-  { id: 'sustainable-commute-and-routines', label: 'Sustainable Commute & Routines' },
-  { id: 'community-action', label: 'Community Action' },
+  { id: 'live-aqi-and-diagnostics', label: 'Overview' },
+  { id: 'indoor-air-and-iaq-index', label: 'Indoor air' },
+  { id: 'ai-health-recommendations', label: 'Health' },
+  { id: 'sustainable-commute-and-routines', label: 'Commute' },
+  { id: 'community-action', label: 'Community' },
 ];
 
 export function Header({
@@ -30,14 +35,18 @@ export function Header({
   station,
   directory,
   onSelectStation,
+  onSelectLocation,
   activeProfileName,
+  theme,
+  onThemeChange,
 }: HeaderProps) {
   const [searchText, setSearchText] = useState('');
-  const [searchResults, setSearchResults] = useState<StationSummary[]>([]);
+  const [searchResults, setSearchResults] = useState<BrowserLocation[]>([]);
   const [showSearch, setShowSearch] = useState(false);
   const [showLocationMenu, setShowLocationMenu] = useState(false);
   const [showAlerts, setShowAlerts] = useState(false);
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [locating, setLocating] = useState(false);
+  const [locationError, setLocationError] = useState<string | null>(null);
   const searchRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -53,7 +62,7 @@ export function Header({
   useEffect(() => {
     if (!showSearch) return;
     let cancelled = false;
-    api.searchStations(searchText).then((res) => {
+    api.searchLocations(searchText).then((res) => {
       if (!cancelled) setSearchResults(res);
     }).catch(() => {});
     return () => {
@@ -61,17 +70,51 @@ export function Header({
     };
   }, [searchText, showSearch]);
 
+  const requestCurrentLocation = () => {
+    if (!navigator.geolocation) {
+      setLocationError('Location access is not supported by this browser. Choose a city below.');
+      return;
+    }
+    setLocationError(null);
+    setLocating(true);
+    navigator.geolocation.getCurrentPosition(
+      (position) => {
+        const latitude = Number(position.coords.latitude.toFixed(4));
+        const longitude = Number(position.coords.longitude.toFixed(4));
+        onSelectLocation({
+          id: `${latitude},${longitude}`,
+          name: 'Current location',
+          latitude,
+          longitude,
+          country: 'GPS location',
+        });
+        setLocating(false);
+        setShowLocationMenu(false);
+      },
+      (error) => {
+        const message = error.code === error.PERMISSION_DENIED
+          ? 'Location permission is off. Allow it in browser settings or choose a city below.'
+          : error.code === error.TIMEOUT
+            ? 'Could not get a location fix in time. Choose a city below.'
+            : 'Current location is unavailable. Choose a city below.';
+        setLocationError(message);
+        setLocating(false);
+      },
+      { enableHighAccuracy: false, timeout: 12_000, maximumAge: 60_000 }
+    );
+  };
+
   return (
     <header className="fixed top-0 left-0 right-0 w-full z-50 bg-surface/85 backdrop-blur-xl shadow-[0_1px_8px_rgba(8,47,73,0.06)]">
-      <div className="h-20 w-full px-4 lg:px-8 flex items-center justify-between gap-3">
+      <div className="h-14 sm:h-16 w-full px-3 sm:px-4 lg:px-8 flex items-center justify-between gap-2">
         {/* Left: Brand + Live Sync + Location Pill */}
         <div className="flex items-center gap-3 lg:gap-4 shrink-0">
           <button
             type="button"
             onClick={() => onSelectTab('live-aqi-and-diagnostics')}
-            className="flex items-center gap-2.5 text-left cursor-pointer"
+            className="flex items-center gap-2 text-left cursor-pointer"
           >
-            <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-primary to-secondary flex items-center justify-center shadow-sm">
+            <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-lg sm:rounded-xl bg-gradient-to-br from-primary to-secondary flex items-center justify-center shadow-sm">
               <svg viewBox="0 0 32 32" className="w-5 h-5 text-white" fill="none">
                 <path
                   d="M6 19C6 13.477 10.477 9 16 9C21.523 9 26 13.477 26 19"
@@ -89,10 +132,10 @@ export function Header({
               </svg>
             </div>
             <div className="flex flex-col">
-              <span className="font-display text-lg lg:text-xl font-bold tracking-tight text-primary leading-none">
+              <span className="font-display text-base sm:text-lg lg:text-xl font-bold tracking-tight text-primary leading-none">
                 AeroGuide
               </span>
-              <span className="text-[11px] font-semibold text-outline mt-0.5">
+              <span className="hidden sm:block text-[11px] font-semibold text-outline mt-0.5">
                 Atmospheric Intelligence
               </span>
             </div>
@@ -118,28 +161,50 @@ export function Header({
                 setShowLocationMenu((v) => !v);
                 setShowAlerts(false);
               }}
-              className="hidden sm:flex items-center gap-1.5 bg-surface-container-lowest px-3 py-1.5 rounded-full text-on-surface shadow-[0_1px_4px_rgba(8,47,73,0.06)] hover:bg-surface-container-low transition-colors cursor-pointer"
+              className="flex items-center gap-1 bg-surface-container-lowest px-2 sm:px-3 py-1.5 rounded-full text-on-surface shadow-[0_1px_4px_rgba(8,47,73,0.06)] hover:bg-surface-container-low transition-colors cursor-pointer"
             >
-              <span className="material-symbols-outlined text-primary text-[18px]">
-                location_on
-              </span>
-              <span className="text-xs font-semibold truncate max-w-[180px]">
-                {station ? `${station.cityName} — ${station.name}` : 'Loading station...'}
+              <svg aria-hidden="true" viewBox="0 0 24 24" className="h-[18px] w-[18px] shrink-0 text-primary" fill="none" stroke="currentColor" strokeWidth="1.8">
+                <path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z" />
+                <circle cx="12" cy="10" r="2.5" />
+              </svg>
+              <span className="text-xs font-semibold truncate max-w-[82px] sm:max-w-[180px]">
+                {station ? `${station.cityName} — ${station.name}` : 'Location'}
               </span>
               {station && (
                 <span className="text-[11px] text-outline hidden md:inline">
                   ({station.distanceKm} km)
                 </span>
               )}
-              <span className="material-symbols-outlined text-outline text-[16px]">
-                expand_more
-              </span>
+              <svg aria-hidden="true" viewBox="0 0 20 20" className="h-4 w-4 shrink-0 text-outline" fill="none" stroke="currentColor" strokeWidth="1.8">
+                <path d="m5 7.5 5 5 5-5" />
+              </svg>
             </button>
 
             {showLocationMenu && (
-              <div className="absolute left-0 mt-2 w-80 max-h-96 overflow-y-auto rounded-xl bg-surface-container-lowest shadow-xl border border-outline-variant/30 p-3 z-50">
+              <div className="fixed top-14 left-3 right-3 max-h-[70vh] overflow-y-auto rounded-xl bg-surface-container-lowest shadow-xl border border-outline-variant/30 p-3 z-50 sm:absolute sm:top-auto sm:left-0 sm:right-auto sm:mt-2 sm:w-80">
                 <div className="text-[11px] font-bold uppercase tracking-wider text-outline mb-2 px-1">
-                  Hyper-Local Station Directory
+                  Choose your location
+                </div>
+                <button
+                  type="button"
+                  onClick={requestCurrentLocation}
+                  disabled={locating}
+                  className="w-full flex items-center gap-3 rounded-xl bg-primary/10 px-3 py-2.5 text-left text-sm font-bold text-primary disabled:opacity-60"
+                >
+                  <svg aria-hidden="true" viewBox="0 0 24 24" className="h-5 w-5 shrink-0" fill="none" stroke="currentColor" strokeWidth="1.8">
+                    <circle cx="12" cy="12" r="7" />
+                    <circle cx="12" cy="12" r="2" />
+                    <path d="M12 2v3M12 19v3M2 12h3M19 12h3" />
+                  </svg>
+                  {locating ? 'Finding your location…' : 'Use current location'}
+                </button>
+                {locationError && (
+                  <p role="status" className="mt-2 rounded-lg bg-warning-container px-3 py-2 text-xs leading-relaxed text-on-warning-container">
+                    {locationError}
+                  </p>
+                )}
+                <div className="mt-3 mb-2 px-1 text-[10px] font-bold uppercase tracking-wider text-outline">
+                  Major cities
                 </div>
                 {directory.map((city) => (
                   <div key={city.id} className="mb-3 last:mb-0">
@@ -156,7 +221,9 @@ export function Header({
                             <button
                               key={st.id}
                               type="button"
-                              onClick={() => {
+                              onClick={async () => {
+                                const preset = PRESET_LOCATIONS.find((location) => location.id === st.id);
+                                if (preset) await api.selectLocation(preset);
                                 onSelectStation(st.id);
                                 setShowLocationMenu(false);
                               }}
@@ -167,7 +234,7 @@ export function Header({
                               }`}
                             >
                               <span className="truncate pr-2">{st.name}</span>
-                              <span className="tnum font-bold shrink-0">AQI {st.aqi}</span>
+                              <span className="tnum font-bold shrink-0 text-[10px]">Select</span>
                             </button>
                           ))}
                         </div>
@@ -181,29 +248,9 @@ export function Header({
         </div>
 
         {/* Center: Desktop Nav Pills */}
-        <nav className="hidden xl:flex items-center gap-1 bg-surface-container-low/80 p-1.5 rounded-full">
-          {NAV_ITEMS.map((item) => {
-            const active = activeTab === item.id;
-            return (
-              <button
-                key={item.id}
-                type="button"
-                onClick={() => onSelectTab(item.id)}
-                className={`text-xs px-3.5 py-1.5 rounded-full transition-all cursor-pointer whitespace-nowrap ${
-                  active
-                    ? 'bg-primary-container text-on-primary font-semibold shadow-[0_2px_6px_rgba(14,116,144,0.25)]'
-                    : 'text-on-surface-variant hover:text-on-surface hover:bg-surface-container font-medium'
-                }`}
-              >
-                {item.label}
-              </button>
-            );
-          })}
-        </nav>
-
         {/* Right: Search + Notifications + Profile */}
         <div className="flex items-center gap-2 shrink-0">
-          <div ref={searchRef} className="relative hidden md:block">
+          <div ref={searchRef} className="relative hidden lg:block">
             <div className="flex items-center bg-surface-container-lowest px-3 py-1.5 rounded-full shadow-[0_1px_4px_rgba(8,47,73,0.05)] focus-within:ring-2 focus-within:ring-primary-container">
               <span className="material-symbols-outlined text-outline text-[19px] mr-1.5">
                 search
@@ -229,7 +276,8 @@ export function Header({
                   <button
                     key={s.id}
                     type="button"
-                    onClick={() => {
+                    onClick={async () => {
+                      await api.selectLocation(s);
                       onSelectStation(s.id);
                       setShowSearch(false);
                       setSearchText('');
@@ -237,16 +285,8 @@ export function Header({
                     className="w-full flex items-center justify-between px-2.5 py-2 rounded-lg hover:bg-surface-container-low text-left text-xs cursor-pointer"
                   >
                     <span className="truncate font-medium text-on-surface pr-2">{s.name}</span>
-                    <span
-                      className={`tnum px-2 py-0.5 rounded-full text-[11px] font-bold ${
-                        s.aqi > 150
-                          ? 'bg-error-container text-on-error-container'
-                          : s.aqi > 80
-                            ? 'bg-warning-container text-on-warning-container'
-                            : 'bg-primary/10 text-primary'
-                      }`}
-                    >
-                      AQI {s.aqi}
+                    <span className="tnum px-2 py-0.5 rounded-full text-[11px] font-bold bg-primary/10 text-primary">
+                      Model
                     </span>
                   </button>
                 ))}
@@ -254,7 +294,20 @@ export function Header({
             )}
           </div>
 
-          <div className="relative">
+          <label className="sr-only" htmlFor="theme-mode">Color theme</label>
+          <select
+            id="theme-mode"
+            aria-label="Color theme"
+            value={theme}
+            onChange={(event) => onThemeChange(event.target.value as ThemeMode)}
+            className="h-9 min-h-9 w-[76px] sm:w-[94px] shrink-0 rounded-lg border border-outline-variant/70 bg-surface-container-lowest px-2 text-[11px] sm:text-xs font-semibold text-on-surface outline-none focus:ring-2 focus:ring-primary"
+          >
+            <option value="light">Light</option>
+            <option value="dark">Dark</option>
+            <option value="system">System</option>
+          </select>
+
+          <div className="relative hidden sm:block">
             <button
               type="button"
               aria-label="AQI alerts"
@@ -302,38 +355,23 @@ export function Header({
             type="button"
             onClick={() => onSelectTab('ai-health-recommendations')}
             title={`Active Profile: ${activeProfileName}`}
-            className="w-8 h-8 rounded-full bg-primary-container text-on-primary text-xs font-bold flex items-center justify-center shadow-sm cursor-pointer"
+            className="hidden md:flex w-8 h-8 rounded-full bg-primary-container text-on-primary text-xs font-bold items-center justify-center shadow-sm cursor-pointer"
           >
             MK
           </button>
 
-          <button
-            type="button"
-            aria-label="Toggle navigation"
-            onClick={() => setMobileMenuOpen((v) => !v)}
-            className="xl:hidden p-2 rounded-lg text-on-surface-variant hover:bg-surface-container cursor-pointer"
-          >
-            <span className="material-symbols-outlined">
-              {mobileMenuOpen ? 'close' : 'menu'}
-            </span>
-          </button>
         </div>
       </div>
 
-      {/* Mobile / Tablet Navigation Bar */}
-      {mobileMenuOpen && (
-        <div className="xl:hidden border-t border-outline-variant/25 bg-surface-container-lowest px-4 py-3 flex flex-wrap gap-2">
+      <nav aria-label="Main navigation" className="hidden md:flex h-12 items-center gap-1 overflow-x-auto border-t border-outline-variant/30 bg-surface-container-lowest px-3 sm:px-5 lg:px-8 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
           {NAV_ITEMS.map((item) => {
             const active = activeTab === item.id;
             return (
               <button
                 key={item.id}
                 type="button"
-                onClick={() => {
-                  onSelectTab(item.id);
-                  setMobileMenuOpen(false);
-                }}
-                className={`text-xs px-3 py-1.5 rounded-full transition-all cursor-pointer ${
+                onClick={() => onSelectTab(item.id)}
+                className={`min-h-8 min-w-0 flex-1 text-center text-[11px] lg:text-xs px-2 py-1.5 rounded-full transition-all cursor-pointer ${
                   active
                     ? 'bg-primary-container text-on-primary font-semibold'
                     : 'bg-surface-container-low text-on-surface-variant'
@@ -343,8 +381,7 @@ export function Header({
               </button>
             );
           })}
-        </div>
-      )}
+      </nav>
     </header>
   );
 }
